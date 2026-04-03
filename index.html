@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Treinamentos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --blue-light: #248AC4;
+      --blue-mid: #1F4F8C;
+      --blue-dark: #18254A;
+      --gray-light: #C4C3C5;
+      --white: #FFFFFF;
+      --blue-dim: rgba(36, 138, 196, 0.18);
+      --blue-glow: rgba(36, 138, 196, 0.35);
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-hover: rgba(255, 255, 255, 0.09);
+      --dot-color: rgba(255, 255, 255, 0.05);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--blue-dark);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+      background-size: 22px 22px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.20; pointer-events: none; z-index: 0; animation: blobFloat 8s ease-in-out infinite alternate; }
+    .blob-blue { width: 420px; height: 420px; background: var(--blue-light); top: -120px; left: -100px; animation-delay: 0s; }
+    .blob-blue2 { width: 300px; height: 300px; background: var(--blue-mid); bottom: 80px; right: -80px; animation-delay: 3s; opacity: 0.15; }
+    .blob-white { width: 250px; height: 250px; background: rgba(255,255,255,0.5); top: 40%; left: 50%; transform: translateX(-50%); animation-delay: 1.5s; opacity: 0.03; }
+    @keyframes blobFloat { 0% { transform: translateY(0px) scale(1); } 100% { transform: translateY(30px) scale(1.06); } }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      padding: 60px 20px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Profile ring */
+    .profile-ring { position: relative; width: 110px; height: 110px; margin-bottom: 18px; }
+    .profile-ring::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue-light) 0deg, transparent 120deg, var(--blue-mid) 240deg, transparent 360deg);
+      animation: spinRing 4s linear infinite;
+      z-index: 0;
+    }
+    .profile-ring::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: var(--blue-dark); z-index: 1; }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+    .profile-img { position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; display: block; }
+
+    /* Name */
+    .name { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.06em; color: var(--white); text-transform: uppercase; margin-bottom: 10px; text-shadow: 0 0 20px rgba(36,138,196,0.3); }
+
+    /* Quote */
+    .quote {
+      font-size: 0.80rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+      max-width: 340px;
+      margin-bottom: 38px;
+      font-style: italic;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .quote-text { display: block; }
+
+    /* Section label */
+    .section-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; color: rgba(255,255,255,0.25); text-transform: lowercase; margin-bottom: 14px; align-self: flex-start; }
+
+    /* Links */
+    .links { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      text-decoration: none;
+      color: var(--white);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(.23,1,.32,1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .link-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .link-card:hover::before { left: 130%; }
+    .link-card::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%; transform: translateY(-50%);
+      width: 3px; height: 0%;
+      background: var(--blue-light);
+      border-radius: 0 2px 2px 0;
+      transition: height 0.3s ease;
+    }
+    .link-card:hover::after { height: 60%; }
+    .link-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(36, 138, 196, 0.4);
+      box-shadow: 0 0 20px var(--blue-dim), 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+      transform: translateY(-2px) scale(1.01);
+    }
+    .link-card:active { transform: translateY(0px) scale(0.99); }
+
+    .icon-wrap {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .link-card:hover .icon-wrap { background: var(--blue-dim); border-color: rgba(36, 138, 196, 0.4); }
+    .icon-wrap svg { width: 20px; height: 20px; fill: var(--white); transition: fill 0.25s ease; }
+    .link-card:hover .icon-wrap svg { fill: var(--blue-light); }
+
+    .card-text { display: flex; flex-direction: column; gap: 2px; }
+    .card-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); text-transform: lowercase; }
+    .card-handle { font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; color: var(--white); }
+
+    .arrow { margin-left: auto; opacity: 0.2; transition: opacity 0.25s ease, transform 0.25s ease; flex-shrink: 0; }
+    .link-card:hover .arrow { opacity: 0.7; transform: translateX(4px); }
+    .arrow svg { width: 16px; height: 16px; fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Divider */
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), rgba(36,138,196,0.25), rgba(255,255,255,0.08), transparent);
+      margin: 8px 0 32px;
+    }
+
+    /* Bio card */
+    .bio-card {
+      width: 100%;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bio-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    }
+    .bio-intro { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; color: var(--blue-light); text-transform: lowercase; margin-bottom: 10px; }
+    .bio-text { font-size: 0.88rem; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.65); }
+    .bio-text strong { color: var(--white); font-weight: 600; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em;
+      padding: 5px 12px; border-radius: 100px;
+      background: rgba(36, 138, 196, 0.12);
+      border: 1px solid rgba(36, 138, 196, 0.30);
+      color: rgba(255,255,255,0.65);
+      text-transform: lowercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .tag:hover { background: rgba(36, 138, 196, 0.25); color: var(--white); }
+
+    /* Footer */
+    .footer { margin-top: 36px; font-size: 0.6rem; font-weight: 400; letter-spacing: 0.1em; color: rgba(255,255,255,0.12); text-transform: lowercase; }
+
+    /* Glyph lines */
+    .glyph-lines { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 0; pointer-events: none; }
+    .glyph-line { width: 2px; border-radius: 2px; background: rgba(255,255,255,0.07); animation: glyphPulse 2.5s ease-in-out infinite; }
+    .glyph-line:nth-child(1) { height: 40px; animation-delay: 0s; }
+    .glyph-line:nth-child(2) { height: 20px; animation-delay: 0.3s; }
+    .glyph-line:nth-child(3) { height: 60px; animation-delay: 0.6s; }
+    .glyph-line:nth-child(4) { height: 15px; animation-delay: 0.9s; }
+    .glyph-line:nth-child(5) { height: 35px; animation-delay: 1.2s; }
+    @keyframes glyphPulse { 0%, 100% { opacity: 0.07; } 50% { opacity: 0.22; background: var(--blue-light); } }
+
+    /* Ripple */
+    .ripple { position: absolute; border-radius: 50%; background: rgba(36, 138, 196, 0.25); transform: scale(0); animation: rippleAnim 0.55s linear; pointer-events: none; }
+    @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+    /* Entrance animations */
+    .profile-ring { animation: fadeDown 0.6s cubic-bezier(.23,1,.32,1) both; }
+    .name { animation: fadeDown 0.6s 0.1s cubic-bezier(.23,1,.32,1) both; }
+    .quote { animation: fadeDown 0.6s 0.18s cubic-bezier(.23,1,.32,1) both; }
+    .section-label { animation: fadeDown 0.5s 0.25s cubic-bezier(.23,1,.32,1) both; }
+    .link-card:nth-child(1) { animation: fadeUp 0.5s 0.30s cubic-bezier(.23,1,.32,1) both; }
+    .link-card:nth-child(2) { animation: fadeUp 0.5s 0.38s cubic-bezier(.23,1,.32,1) both; }
+    .link-card:nth-child(3) { animation: fadeUp 0.5s 0.46s cubic-bezier(.23,1,.32,1) both; }
+    .bio-card { animation: fadeUp 0.5s 0.54s cubic-bezier(.23,1,.32,1) both; }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Clock widget */
+    .clock-widget {
+      position: fixed; top: 20px; right: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      padding: 14px 18px; border-radius: 14px;
+      z-index: 100;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.7); line-height: 1.5;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      animation: fadeDown 0.6s 0.2s cubic-bezier(.23,1,.32,1) both;
+    }
+    .clock-time { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 4px; letter-spacing: 0.08em; }
+    .clock-date { font-size: 0.65rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; text-transform: lowercase; }
+    .clock-widget::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(36, 138, 196, 0.3), transparent);
+      border-radius: 14px 14px 0 0;
+    }
+
+    @media (max-width: 400px) {
+      .wrapper { padding: 48px 16px 40px; }
+      .name { font-size: 1.35rem; }
+      .glyph-lines { display: none; }
+      .clock-widget { top: 12px; right: 12px; padding: 10px 14px; font-size: 0.65rem; }
+      .clock-time { font-size: 0.75rem; }
+      .clock-date { font-size: 0.55rem; }
+      .quote { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Clock widget -->
+  <div class="clock-widget">
+    <div class="clock-time" id="clockTime">00:00</div>
+    <div class="clock-date" id="clockDate">seg, 01 jan</div>
+  </div>
+
+  <!-- Blobs decorativos -->
+  <div class="blob blob-blue"></div>
+  <div class="blob blob-blue2"></div>
+  <div class="blob blob-white"></div>
+
+  <!-- Linhas decorativas laterais -->
+  <div class="glyph-lines">
+    <div class="glyph-line"></div>
+    <div class="glyph-line"></div>
+    <div class="glyph-line"></div>
+    <div class="glyph-line"></div>
+    <div class="glyph-line"></div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Logo / Foto de perfil -->
+    <div class="profile-ring">
+      <img class="profile-img" src="logo.png" alt="Meta Treinamentos" />
+    </div>
+
+    <!-- Nome -->
+    <h1 class="name">Meta Treinamentos</h1>
+
+    <!-- Frase fixa -->
+    <div class="quote">
+      <span class="quote-text">⭐ Fundada em 2009. 📚 Cursos de Informática e Profissionalizantes.</span>
+    </div>
+
+    <!-- Redes sociais -->
+    <span class="section-label">redes sociais &amp; contato</span>
+    <div class="links">
+
+      <!-- Instagram -->
+      <a class="link-card" href="https://www.instagram.com/metatreinamentos_dl/" target="_blank" rel="noopener noreferrer">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <span class="card-label">instagram</span>
+          <span class="card-handle">@metatreinamentos_dl</span>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </a>
+
+      <!-- WhatsApp -->
+      <a class="link-card" href="https://wa.link/bfipmf" target="_blank" rel="noopener noreferrer">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <span class="card-label">contato · whatsapp</span>
+          <span class="card-handle">Fale conosco</span>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </a>
+
+      <!-- Localização -->
+      <a class="link-card" href="https://maps.app.goo.gl/tncbN1RGjEHDbAUg7" target="_blank" rel="noopener noreferrer">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </div>
+        <div class="card-text">
+          <span class="card-label">localização · google maps</span>
+          <span class="card-handle">Como chegar</span>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </a>
+
+    </div>
+
+    <!-- Divisor -->
+    <div class="divider"></div>
+
+    <!-- Sobre -->
+    <div class="bio-card">
+      <p class="bio-intro">sobre nós</p>
+      <p class="bio-text">
+        A <strong>Meta Treinamentos</strong> é uma escola de <strong>cursos</strong> profissionalizantes fundada em <strong>2009</strong> 🎉, com mais de 15 anos de experiência formando profissionais qualificados. Oferecemos uma ampla grade de <strong>cursos</strong> de informática, administração, design e muito mais 💻📋. Nossos alunos recebem <strong>certificados</strong> reconhecidos nacionalmente 🏆, valorizando seu currículo e abrindo portas no mercado de trabalho. Acreditamos que a educação transforma vidas — venha fazer parte dessa história! 🚀
+      </p>
+      <div class="tags">
+        <span class="tag">certificado</span>
+        <span class="tag">cursos</span>
+        <span class="tag">2009</span>
+      </div>
+    </div>
+
+    <p class="footer">meta treinamentos · 2026</p>
+  </div>
+
+  <script>
+    /* Relógio */
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clockTime').textContent = hours + ':' + minutes;
+      const daysOfWeek = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+      const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+      const dayName = daysOfWeek[now.getDay()];
+      const dayNum = String(now.getDate()).padStart(2, '0');
+      const monthName = months[now.getMonth()];
+      document.getElementById('clockDate').textContent = dayName + ', ' + dayNum + ' ' + monthName;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* Ripple nos cards */
+    document.querySelectorAll('.link-card').forEach(card => {
+      card.addEventListener('click', function (e) {
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top  = (e.clientY - rect.top  - size / 2) + 'px';
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    /* Pulso aleatório nas linhas laterais */
+    const lines = document.querySelectorAll('.glyph-line');
+    setInterval(() => {
+      const idx = Math.floor(Math.random() * lines.length);
+      lines[idx].style.background = 'var(--blue-light)';
+      lines[idx].style.opacity = '0.6';
+      setTimeout(() => {
+        lines[idx].style.background = '';
+        lines[idx].style.opacity = '';
+      }, 400);
+    }, 700);
+  </script>
+</body>
+</html>
